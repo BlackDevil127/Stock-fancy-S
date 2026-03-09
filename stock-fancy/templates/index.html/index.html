@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Advance Stock Management</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="dashboard-container">
+        <header>
+            <h1>Inventory & Billing Dashboard</h1>
+        </header>
+        
+        <div class="main-content">
+            <div class="form-section glass">
+                <h2>Add / Update Stock (Buy)</h2>
+                <form id="stock-form">
+                    <input type="text" id="item-name" placeholder="Item Name (e.g., USA Patch Wig, BMW Model)" required>
+                    <input type="number" id="buy-price" placeholder="Buying Price (৳)" required>
+                    <input type="number" id="sell-price" placeholder="Selling Price (৳)" required>
+                    <input type="number" id="quantity" placeholder="Quantity to Add" required>
+                    <button type="submit" class="btn-primary">Add to Inventory</button>
+                </form>
+            </div>
+
+            <div class="form-section glass">
+                <h2>Generate Bill (Sell)</h2>
+                <form id="bill-form">
+                    <select id="bill-item" required>
+                        <option value="">Select Item</option>
+                    </select>
+                    <input type="number" id="bill-quantity" placeholder="Quantity to Sell" required>
+                    <button type="submit" class="btn-accent">Complete Sale (Minus Stock)</button>
+                </form>
+            </div>
+        </div>
+
+        <div class="chart-section glass">
+            <h2>Today's Buy vs Sell Analytics</h2>
+            <canvas id="stockChart"></canvas>
+        </div>
+
+        <div class="table-section glass">
+            <h2>Live Inventory</h2>
+            <table id="stock-table">
+                <thead>
+                    <tr>
+                        <th>Item Name</th>
+                        <th>Buy Price</th>
+                        <th>Sell Price</th>
+                        <th>Available Qty</th>
+                    </tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+        </div>
+    </div>
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
